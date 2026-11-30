@@ -461,6 +461,25 @@ header{background:rgba(0,67,52,.93)!important;border-color:var(--line)}
 .lbp{left:16px}.lbnx{right:16px}
 .lbx{top:16px;right:16px;width:44px;height:44px;border-radius:50%;font-size:28px}
 @media(max-width:600px){.lbn{width:40px;height:40px;font-size:24px;top:auto;bottom:22px;transform:none}.lbp{left:calc(50% - 52px)}.lbnx{right:calc(50% - 52px)}}
+/* mobile fixes 30.11 */
+html,body{overflow-x:clip}
+#menu,.poster{overflow-x:clip}
+@supports not (overflow:clip){#menu,.poster{overflow-x:hidden}}
+img{max-width:100%}
+.stage img,.menu-plate{max-width:none}
+.hx h2{line-height:.98}
+.quote{font-family:var(--sans)!important;font-style:italic;font-weight:500!important;font-size:21px!important;line-height:1.45!important;letter-spacing:0}
+@media(max-width:760px){
+ .menu-plate{right:-24px;top:4px;width:120px;opacity:.95}
+ .hx h2{font-size:clamp(42px,12.5vw,60px)!important;line-height:1}
+ .hx .hs{font-size:30px;margin-top:8px;line-height:1.1}
+ .quote{font-size:19px!important}
+ .story p{font-size:16px;line-height:1.65}
+ .l2wrap{margin-top:10px}
+ .stage{margin-top:-4vw}
+ .toys>*{min-width:0}
+ .toys-text .hx h2{font-size:clamp(34px,11vw,56px)!important}
+}
 </style>
 </head>
 <body>
