@@ -480,6 +480,16 @@ img{max-width:100%}
  .toys>*{min-width:0}
  .toys-text .hx h2{font-size:clamp(34px,11vw,56px)!important}
 }
+/* story carousel */
+.sp-car{display:block!important;position:relative}
+.sp-car>div{margin-top:0!important;aspect-ratio:auto!important;border-radius:0!important;overflow:visible!important}
+.sp-car .sp-track{display:flex;gap:12px;overflow-x:auto!important;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.sp-car .sp-track::-webkit-scrollbar{display:none}
+.sp-car .sp-slide{flex:0 0 calc(50% - 6px);aspect-ratio:3/4!important;overflow:hidden!important;scroll-snap-align:start;margin:0!important}
+.sp-car .sp-slide img{width:100%;height:100%;object-fit:cover;display:block}
+.sp-dots{display:flex;justify-content:center;gap:8px;margin-top:14px!important}
+.sp-dots i{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.25;transition:opacity .3s}
+.sp-dots i.on{opacity:.9}
 </style>
 </head>
 <body>
@@ -515,9 +525,17 @@ img{max-width:100%}
 
 <section class="story" id="story">
   <div class="wrap story-grid">
-    <div class="story-photos reveal">
-      <div><img src="img/bath.jpg" alt="Ванна в живых цветах" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></div>
-      <div><img src="img/i1.jpg" alt="Зал Черёмухи" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+    <div class="story-photos sp-car reveal">
+      <div class="sp-track">
+        <div class="sp-slide"><img src="img/bath.jpg" alt="Ванна в живых цветах" loading="eager"></div>
+        <div class="sp-slide"><img src="img/i1.jpg" alt="Зал Черёмухи" loading="eager"></div>
+        <div class="sp-slide"><img src="img/i2.jpg" alt="Столик у окна с картинами" loading="lazy"></div>
+        <div class="sp-slide"><img src="img/i5.jpg" alt="Стол под картинами" loading="lazy"></div>
+        <div class="sp-slide"><img src="img/i4.jpg" alt="Угол с лампой" loading="lazy"></div>
+        <div class="sp-slide"><img src="img/i3.jpg" alt="Буфет с посудой" loading="lazy"></div>
+        <div class="sp-slide"><img src="img/i7.jpg" alt="Уголок с сансевиерией" loading="lazy"></div>
+      </div>
+      <div class="sp-dots" aria-hidden="true"></div>
     </div>
     <div class="reveal">
       <div class="hx"><h2>Почему<br>Черёмуха</h2><span class="script hs">наша история</span></div>
@@ -787,6 +805,12 @@ renderCart();
  const list=pics.map(p=>({src:p.getAttribute('src'),alt:p.alt}));
  pics.forEach((p,i)=>{p.style.cursor='zoom-in';p.addEventListener('click',()=>openAlbum(list,i))});
 })();
+(()=>{const t=document.querySelector('.sp-track');if(!t)return;const sl=[...t.children],dots=document.querySelector('.sp-dots');sl.forEach(()=>dots.appendChild(document.createElement('i')));const di=[...dots.children];let pause=0;
+const cur=()=>{const w=sl[0].getBoundingClientRect().width+12;return Math.round(t.scrollLeft/w)};
+const mark=()=>{const c=cur();di.forEach((d,i)=>d.classList.toggle('on',i===c))};mark();t.addEventListener('scroll',mark,{passive:true});
+['touchstart','pointerdown','wheel'].forEach(e=>t.addEventListener(e,()=>{pause=Date.now()+8000},{passive:true}));
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+setInterval(()=>{if(Date.now()<pause||document.hidden)return;const r=t.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const w=sl[0].getBoundingClientRect().width+12,max=t.scrollWidth-t.clientWidth;t.scrollTo({left:t.scrollLeft+w>max-4?0:t.scrollLeft+w,behavior:'smooth'})},3200)})();
 document.querySelectorAll('.grp').forEach(b=>b.onclick=()=>showGroup(b.dataset.g));
 showGroup('food');
 function fitAll(){document.querySelectorAll('.fit').forEach(el=>{el.style.fontSize='100px';const w=el.offsetWidth,t=el.parentElement.clientWidth*parseFloat(el.dataset.r||1);el.style.fontSize=(100*t/w*0.995)+'px'})}
